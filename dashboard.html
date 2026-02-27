@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Jaipur National University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background">
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="https://i.pinimg.com/736x/2c/06/d5/2c06d53983ee08766feb4b4582239c5b.jpg" alt="Jaipur National University Logo">
+            </div>
+            <h1>Welcome to Your Dashboard</h1>
+            <p>Explore BCA Course Categories</p>
+        </header>
+        <section class="bca-courses">
+            <h2>BCA Course Categories</h2>
+            <p>Select a category to access course materials and resources. More content will be uploaded soon!</p>
+            <div class="course-grid">
+                <a href="bca-general.html" class="course-card">
+                    <h3>BCA General</h3>
+                    <p>Comprehensive BCA program covering core computer science fundamentals.</p>
+                </a>
+                <a href="bca-ai-ml.html" class="course-card">
+                    <h3>BCA AI/ML</h3>
+                    <p>Specialized BCA track focusing on Artificial Intelligence and Machine Learning.</p>
+                </a>
+                <a href="bca-cyber-security.html" class="course-card">
+                    <h3>BCA Cyber Security</h3>
+                    <p>Advanced BCA program dedicated to cybersecurity principles and practices.</p>
+                </a>
+            </div>
+        </section>
+        <nav>
+            <a href="ai-bot.html" class="btn">Access AI Bot</a>
+            <a href="index.html" class="btn">Home</a>
+            <button onclick="logout()" class="btn logout-btn">Logout</button>
+        </nav>
+        <script>
+            function logout() {
+                localStorage.clear();
+                window.location.href = 'index.html';
+            }
+        </script>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

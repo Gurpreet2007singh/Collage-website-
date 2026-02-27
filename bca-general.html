@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA General - Jaipur National University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background">
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+    </div>
+    <div class="container">
+        <header>
+            <h1>BCA General</h1>
+            <p>Comprehensive BCA program covering core computer science fundamentals.</p>
+        </header>
+        <section class="course-content">
+            <h2>Course Overview</h2>
+            <p>The BCA General program provides a comprehensive foundation in computer science, covering programming, databases, web development, and software engineering principles. This program prepares students for diverse roles in the IT industry.</p>
+
+            <h2>Course Syllabus</h2>
+            <div class="syllabus">
+                <h3>Semester 1</h3>
+                <ul>
+                    <li><strong>Programming Fundamentals (C/C++)</strong> - Introduction to programming concepts, data types, control structures, functions, pointers</li>
+                    <li><strong>Computer Fundamentals</strong> - Computer organization, operating systems, networking basics</li>
+                    <li><strong>Mathematics for Computing</strong> - Discrete mathematics, linear algebra, probability</li>
+                    <li><strong>Communication Skills</strong> - Technical writing, presentation skills, business communication</li>
+                </ul>
+
+                <h3>Semester 2</h3>
+                <ul>
+                    <li><strong>Data Structures & Algorithms</strong> - Arrays, linked lists, stacks, queues, trees, sorting/searching algorithms</li>
+                    <li><strong>Object-Oriented Programming (Java)</strong> - Classes, objects, inheritance, polymorphism, exception handling</li>
+                    <li><strong>Database Management Systems</strong> - SQL, normalization, ER diagrams, database design</li>
+                    <li><strong>Web Technologies</strong> - HTML, CSS, JavaScript, basic web development</li>
+                </ul>
+
+                <h3>Semester 3</h3>
+                <ul>
+                    <li><strong>Operating Systems</strong> - Process management, memory management, file systems, scheduling</li>
+                    <li><strong>Computer Networks</strong> - Network protocols, TCP/IP, routing, network security basics</li>
+                    <li><strong>Software Engineering</strong> - SDLC, requirements analysis, design patterns, testing</li>
+                    <li><strong>Python Programming</strong> - Advanced Python concepts, libraries, applications</li>
+                </ul>
+
+                <h3>Semester 4</h3>
+                <ul>
+                    <li><strong>Advanced Database Systems</strong> - NoSQL databases, MongoDB, database administration</li>
+                    <li><strong>Web Application Development</strong> - Full-stack development, frameworks, deployment</li>
+                    <li><strong>Mobile Application Development</strong> - Android/iOS development basics</li>
+                    <li><strong>Project Management</strong> - Agile methodologies, version control, team collaboration</li>
+                </ul>
+
+                <h3>Semester 5</h3>
+                <ul>
+                    <li><strong>Cloud Computing</strong> - AWS/Azure basics, cloud architecture, deployment</li>
+                    <li><strong>Cyber Security Fundamentals</strong> - Information security, cryptography, ethical hacking basics</li>
+                    <li><strong>Data Analytics</strong> - Data processing, visualization, basic machine learning</li>
+                    <li><strong>Elective 1</strong> - Advanced topics based on student interest</li>
+                </ul>
+
+                <h3>Semester 6</h3>
+                <ul>
+                    <li><strong>Capstone Project</strong> - Real-world application development</li>
+                    <li><strong>Internship/Industry Training</strong> - Practical experience in IT companies</li>
+                    <li><strong>Professional Development</strong> - Resume building, interview preparation, career guidance</li>
+                </ul>
+            </div>
+
+            <h2>Course Materials</h2>
+            <div id="materials-list">
+                <p>Loading materials...</p>
+            </div>
+        </section>
+        <nav>
+            <a href="dashboard.html" class="btn">Back to Dashboard</a>
+        </nav>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/materials/bca-general')
+            .then(res => res.json())
+            .then(materials => {
+                const materialsList = document.getElementById('materials-list');
+                if (materials.length === 0) {
+                    materialsList.innerHTML = '<p>No materials uploaded yet. Check back later!</p>';
+                } else {
+                    let html = '<div class="materials-grid">';
+                    materials.forEach(m => {
+                        html += `
+                            <div class="material-card">
+                                <h3>${m.title}</h3>
+                                <p><strong>Subject:</strong> ${m.subject}</p>
+                                <p><strong>Chapter:</strong> ${m.chapter}</p>
+                                ${m.file_path ? `<p><strong>File:</strong> <a href="/${m.file_path}" download>${m.file_path.split('/').pop()}</a></p>` : ''}
+                                ${m.youtube_link ? `<p><strong>YouTube:</strong> <a href="${m.youtube_link}" target="_blank">Watch Video</a></p>` : ''}
+                                <p><strong>Reference:</strong> ${m.reference_book || 'N/A'}</p>
+                                <p><strong>Uploaded:</strong> ${new Date(m.uploaded_at).toLocaleDateString()}</p>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    materialsList.innerHTML = html;
+                }
+            })
+            .catch(err => {
+                console.error('Error loading materials:', err);
+                document.getElementById('materials-list').innerHTML = '<p>Error loading materials. Please try again later.</p>';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA Cyber Security - Jaipur National University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background">
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+    </div>
+    <div class="container">
+        <header>
+            <h1>BCA Cyber Security</h1>
+            <p>Advanced BCA program dedicated to cybersecurity principles and practices.</p>
+        </header>
+        <section class="course-content">
+            <h2>Course Overview</h2>
+            <p>The BCA Cyber Security program focuses on protecting digital assets, networks, and information systems. Students learn ethical hacking, cryptography, security protocols, and risk management to become cybersecurity professionals.</p>
+
+            <h2>Course Syllabus</h2>
+            <div class="syllabus">
+                <h3>Semester 1</h3>
+                <ul>
+                    <li><strong>Programming for Security</strong> - Python, Bash scripting, security-focused programming</li>
+                    <li><strong>Computer Networks</strong> - TCP/IP, network protocols, network architecture</li>
+                    <li><strong>Information Security Fundamentals</strong> - CIA triad, security principles, threat landscape</li>
+                    <li><strong>Mathematics for Cryptography</strong> - Number theory, discrete mathematics, algebra</li>
+                </ul>
+
+                <h3>Semester 2</h3>
+                <ul>
+                    <li><strong>Cryptography</strong> - Symmetric/asymmetric encryption, hash functions, digital signatures</li>
+                    <li><strong>Operating System Security</strong> - Linux security, Windows security, access controls</li>
+                    <li><strong>Database Security</strong> - SQL injection, secure database design, data protection</li>
+                    <li><strong>Web Security</strong> - OWASP top 10, secure coding, web application firewalls</li>
+                </ul>
+
+                <h3>Semester 3</h3>
+                <ul>
+                    <li><strong>Ethical Hacking</strong> - Penetration testing, vulnerability assessment, tools (Metasploit, Nmap)</li>
+                    <li><strong>Network Security</strong> - Firewalls, IDS/IPS, VPN, secure network design</li>
+                    <li><strong>Cloud Security</strong> - AWS/Azure security, container security, cloud compliance</li>
+                    <li><strong>Digital Forensics</strong> - Evidence collection, analysis tools, chain of custody</li>
+                </ul>
+
+                <h3>Semester 4</h3>
+                <ul>
+                    <li><strong>Advanced Ethical Hacking</strong> - Wireless security, IoT security, mobile security</li>
+                    <li><strong>Security Operations</strong> - SIEM, log analysis, incident response, SOC operations</li>
+                    <li><strong>Risk Management</strong> - Risk assessment, compliance (GDPR, HIPAA), security policies</li>
+                    <li><strong>Secure Software Development</strong> - SDLC security, code review, security testing</li>
+                </ul>
+
+                <h3>Semester 5</h3>
+                <ul>
+                    <li><strong>Cyber Threat Intelligence</strong> - Threat hunting, intelligence gathering, analysis</li>
+                    <li><strong>Blockchain Security</strong> - Cryptocurrency security, smart contract vulnerabilities</li>
+                    <li><strong>AI in Cybersecurity</strong> - Machine learning for security, automated threat detection</li>
+                    <li><strong>Elective: Advanced Topics</strong> - Red teaming, malware analysis, reverse engineering</li>
+                </ul>
+
+                <h3>Semester 6</h3>
+                <ul>
+                    <li><strong>Cybersecurity Capstone Project</strong> - Comprehensive security solution implementation</li>
+                    <li><strong>Industry Certification Preparation</strong> - CEH, CompTIA Security+, CISSP prep</li>
+                    <li><strong>Security Internship</strong> - Hands-on experience with security firms</li>
+                    <li><strong>Professional Development</strong> - Career paths, certifications, industry networking</li>
+                </ul>
+            </div>
+
+            <h2>Course Materials</h2>
+            <div id="materials-list">
+                <p>Loading materials...</p>
+            </div>
+        </section>
+        <nav>
+            <a href="dashboard.html" class="btn">Back to Dashboard</a>
+        </nav>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/materials/bca-cyber-security')
+            .then(res => res.json())
+            .then(materials => {
+                const materialsList = document.getElementById('materials-list');
+                if (materials.length === 0) {
+                    materialsList.innerHTML = '<p>No materials uploaded yet. Check back later!</p>';
+                } else {
+                    let html = '<div class="materials-grid">';
+                    materials.forEach(m => {
+                        html += `
+                            <div class="material-card">
+                                <h3>${m.title}</h3>
+                                <p><strong>Subject:</strong> ${m.subject}</p>
+                                <p><strong>Chapter:</strong> ${m.chapter}</p>
+                                ${m.file_path ? `<p><strong>File:</strong> <a href="/${m.file_path}" download>${m.file_path.split('/').pop()}</a></p>` : ''}
+                                ${m.youtube_link ? `<p><strong>YouTube:</strong> <a href="${m.youtube_link}" target="_blank">Watch Video</a></p>` : ''}
+                                <p><strong>Reference:</strong> ${m.reference_book || 'N/A'}</p>
+                                <p><strong>Uploaded:</strong> ${new Date(m.uploaded_at).toLocaleDateString()}</p>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    materialsList.innerHTML = html;
+                }
+            })
+            .catch(err => {
+                console.error('Error loading materials:', err);
+                document.getElementById('materials-list').innerHTML = '<p>Error loading materials. Please try again later.</p>';
+            });
+        });
+    </script>
+</body>
+</html>

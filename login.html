@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Jaipur National University</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-page { min-height: 100vh; display: flex; justify-content: center; align-items: center; animation: fadeIn 0.8s ease; }
+        .login-box { width: 380px; background: rgba(255, 255, 255, 0.95); padding: 30px; border-radius: 18px; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35); animation: slideUp 0.8s ease; }
+        .login-box h1 { text-align: center; margin-bottom: 10px; color: #1e3c72; font-size: 24px; font-weight: 700; animation: slideUp 0.5s ease; }
+        .login-box h2 { text-align: center; font-size: 14px; color: #666; margin-bottom: 20px; }
+        select, input, button { width: 100%; padding: 11px; margin: 9px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 14px; }
+        input:focus, select:focus { outline: none; border-color: #1e3c72; }
+        button { background: #1e3c72; color: #fff; font-weight: bold; border: none; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #16325c; transform: translateY(-2px); }
+        .dashboard { display: none; min-height: 100vh; animation: fadeIn 0.5s ease; }
+        .sidebar { width: 230px; background: #1e3c72; color: #fff; padding: 20px; position: fixed; top: 0; left: 0; bottom: 0; animation: slideUp 0.5s ease; }
+        .sidebar h3 { text-align: center; margin-bottom: 15px; font-size: 18px; }
+        .sidebar button, .sidebar select { width: 100%; margin-bottom: 10px; padding: 10px; border-radius: 6px; border: none; }
+        .sidebar button { background: rgba(255, 255, 255, 0.15); color: #fff; }
+        .sidebar button:hover { background: rgba(255, 255, 255, 0.3); }
+        .content { margin-left: 230px; padding: 30px; }
+        .card { background: #fff; padding: 18px; border-radius: 14px; margin-bottom: 18px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); animation: slideUp 0.4s ease; }
+        .back-btn { background: #999 !important; margin-top: 10px; }
+        .back-btn:hover { background: #777 !important; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 5px; text-align: left; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <!-- LOGIN -->
+    <div class="login-page" id="loginPage">
+        <div class="login-box">
+            <h1>👹 DEVIL LOGIN PORTAL 👹</h1>
+            <h2>🔥 ENTER THE DARK REALM 🔥</h2>
+            <select id="role" required>
+                <option value="">👹 CHOOSE YOUR ROLE 👹</option>
+                <option value="admin">🔥 DEVIL ADMIN 🔥</option>
+                <option value="faculty">👨‍🏫 DARK FACULTY 👨‍🏫</option>
+                <option value="student">🎓 DAMNED STUDENT 🎓</option>
+            </select>
+            <select id="stream" style="display:none" required>
+                <option value="">👹 CHOOSE YOUR CURSE 👹</option>
+                <option value="bca-general">💀 BCA GENERAL 💀</option>
+                <option value="bca-ai-ml">🤖 BCA AI/ML 🤖</option>
+                <option value="bca-cyber-security">🛡️ BCA CYBER SECURITY 🛡️</option>
+            </select>
+            <input id="username" placeholder="👹 ENTER YOUR SOUL NAME 👹" required>
+            <input id="password" type="password" placeholder="🔥 ENTER YOUR DARK PASSWORD 🔥" required>
+            <button id="loginBtn">🚀 ENTER THE ABYSS 🚀</button>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div class="dashboard" id="adminDash">
+        <div class="sidebar">
+            <h3>🕋 LORD ADMIN PANEL 🕋</h3>
+            <button onclick="adminPage('dashboard')" class="lord-menu-btn">🏠 Dashboard</button>
+            <button onclick="adminPage('users')" class="lord-menu-btn">👥 User Management</button>
+            <button onclick="adminPage('subjects')" class="lord-menu-btn">📖 Subject Management</button>
+            <button onclick="adminPage('materials')" class="lord-menu-btn">📚 Material Management</button>
+            <button onclick="adminPage('analytics')" class="lord-menu-btn">📊 Analytics</button>
+            <button onclick="adminPage('settings')" class="lord-menu-btn">⚙️ System Settings</button>
+            <button onclick="logout()" class="logout-btn">🚪 Logout</button>
+        </div>
+        <div class="content" id="adminContent"></div>
+    </div>
+
+    <!-- FACULTY DASHBOARD -->
+    <div class="dashboard" id="facultyDash">
+        <div class="sidebar">
+            <h3>FACULTY PANEL</h3>
+            <button onclick="facultyPage()">Upload Material</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+        <div class="content" id="facultyContent"></div>
+    </div>
+
+    <!-- STUDENT DASHBOARD -->
+    <div class="dashboard" id="studentDash">
+        <div class="sidebar">
+            <h3>STUDENT PANEL</h3>
+            <button onclick="studentPage()">View Materials</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+        <div class="content" id="studentContent"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

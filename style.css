@@ -1,0 +1,425 @@
+/* College Website Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: #333;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.bg-element {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    animation: float 6s ease-in-out infinite;
+}
+
+.bg-element:nth-child(1) {
+    width: 80px;
+    height: 80px;
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.bg-element:nth-child(2) {
+    width: 60px;
+    height: 60px;
+    top: 50%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+.bg-element:nth-child(3) {
+    width: 100px;
+    height: 100px;
+    bottom: 10%;
+    left: 50%;
+    animation-delay: 4s;
+}
+
+.bg-element:nth-child(4) {
+    width: 70px;
+    height: 70px;
+    top: 20%;
+    right: 20%;
+    animation-delay: 1s;
+}
+
+.bg-element:nth-child(5) {
+    width: 90px;
+    height: 90px;
+    bottom: 20%;
+    right: 30%;
+    animation-delay: 3s;
+}
+
+.bg-element:nth-child(6) {
+    width: 50px;
+    height: 50px;
+    top: 70%;
+    left: 20%;
+    animation-delay: 5s;
+}
+
+.bg-element:nth-child(7) {
+    width: 85px;
+    height: 85px;
+    top: 30%;
+    left: 30%;
+    animation-delay: 1.5s;
+}
+
+.bg-element:nth-child(8) {
+    width: 65px;
+    height: 65px;
+    bottom: 30%;
+    right: 40%;
+    animation-delay: 4.5s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.logo {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+header {
+    position: relative;
+    text-align: center;
+    padding-top: 120px;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #f0f0f0;
+    margin-bottom: 30px;
+}
+
+.businessman {
+    position: relative;
+    margin: 30px 0;
+    text-align: right;
+}
+
+.businessman-emoji {
+    font-size: 5rem;
+    transition: all 0.5s ease;
+}
+
+.businessman.cover-eyes .businessman-emoji {
+    transform: scale(0.9);
+}
+
+.businessman.smile .businessman-emoji {
+    transform: scale(1.1);
+}
+
+.speech-bubble {
+    position: absolute;
+    top: -10px;
+    right: 0;
+    background: #fff;
+    color: #333;
+    padding: 10px 15px;
+    border-radius: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    font-size: 0.9rem;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+    margin-right: 20px;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.btn {
+    display: inline-block;
+    background: #4CAF50;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+.btn.submitted {
+    background: #2196F3;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.role-selection {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.role-selection label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+form {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    margin-top: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+.virtual-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    margin-top: 30px;
+    text-align: left;
+    border: 2px solid #1e3c72;
+}
+
+.virtual-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.virtual-card img {
+    display: block;
+    margin: 0 auto 10px;
+    border-radius: 5px;
+}
+
+.virtual-card p {
+    margin-bottom: 10px;
+}
+
+#qr-code {
+    width: 100px;
+    height: 100px;
+    margin: 10px auto;
+    display: block;
+}
+
+.about {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    margin-top: 50px;
+    text-align: left;
+}
+
+.about h2 {
+    color: #1e3c72;
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.about p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.bca-courses {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    margin-top: 50px;
+    text-align: center;
+}
+
+.bca-courses h2 {
+    color: #1e3c72;
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.bca-courses p {
+    margin-bottom: 30px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.course-card {
+    background: rgba(30, 60, 114, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.course-card:hover {
+    background: rgba(30, 60, 114, 0.2);
+    border-color: #1e3c72;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.course-card h3 {
+    color: #1e3c72;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.course-card p {
+    line-height: 1.6;
+    color: #555;
+}
+
+.course-content {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    margin-top: 50px;
+    text-align: center;
+}
+
+.course-content h2 {
+    color: #1e3c72;
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.course-content p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.placeholder {
+    background: rgba(30, 60, 114, 0.1);
+    padding: 40px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    color: #1e3c72;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    .businessman-emoji {
+        font-size: 4rem;
+    }
+
+    .logo {
+        width: 60px;
+        height: 60px;
+        top: 10px;
+        left: 10px;
+    }
+
+    header {
+        padding-top: 100px;
+    }
+}

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jaipur National University</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{min-height:100vh;background:linear-gradient(45deg,#ff9a9e,#fad0c4,#a1c4fd,#fbc2eb);background-size:400% 400%;animation:bgAnim 15s ease infinite;}
+@keyframes bgAnim{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.login-page{min-height:100vh;display:flex;justify-content:center;align-items:center;animation:fadeIn .8s ease;}
+.login-box{width:380px;background:rgba(255,255,255,.95);padding:30px;border-radius:18px;box-shadow:0 25px 50px rgba(0,0,0,.35);animation:slideUp .8s ease;}
+.login-box h1{text-align:center;margin-bottom:10px;color:#1e3c72;font-size:24px;font-weight:700;animation:slideUp .5s ease;}
+.login-box h2{text-align:center;font-size:14px;color:#666;margin-bottom:20px;}
+select,input,button{width:100%;padding:11px;margin:9px 0;border-radius:8px;border:1px solid #ccc;font-size:14px;}
+input:focus,select:focus{outline:none;border-color:#1e3c72;}
+button{background:#1e3c72;color:#fff;font-weight:bold;border:none;cursor:pointer;transition:.3s;}
+button:hover{background:#16325c;transform:translateY(-2px);}
+.dashboard{display:none;min-height:100vh;animation:fadeIn .5s ease;}
+.sidebar{width:230px;background:#1e3c72;color:#fff;padding:20px;position:fixed;top:0;left:0;bottom:0;animation:slideUp .5s ease;}
+.sidebar h3{text-align:center;margin-bottom:15px;font-size:18px;}
+.sidebar button,.sidebar select{width:100%;margin-bottom:10px;padding:10px;border-radius:6px;border:none;}
+.sidebar button{background:rgba(255,255,255,.15);color:#fff;}
+.sidebar button:hover{background:rgba(255,255,255,.3);}
+.content{margin-left:230px;padding:30px;}
+.card{background:#fff;padding:18px;border-radius:14px;margin-bottom:18px;box-shadow:0 8px 20px rgba(0,0,0,.12);animation:slideUp .4s ease;}
+.back-btn{background:#999!important;margin-top:10px;}
+.back-btn:hover{background:#777!important;}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+th,td{border:1px solid #ccc;padding:5px;text-align:left;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-page" id="loginPage">
+  <div class="login-box">
+    <h1>JAIPUR NATIONAL UNIVERSITY</h1>
+    <h2 id="formTitle">University Study Portal</h2>
+    <div id="loginForm">
+      <select id="role">
+        <option value="">Select Role</option>
+        <option value="admin">Admin</option>
+        <option value="faculty">Faculty</option>
+        <option value="student">Student</option>
+      </select>
+      <select id="stream" style="display:none">
+        <option value="">Select Stream</option>
+        <option value="bca-general">BCA General</option>
+        <option value="bca-ai-ml">BCA AI/ML</option>
+        <option value="bca-cyber-security">BCA Cyber Security</option>
+      </select>
+      <input id="username" placeholder="Username">
+      <input id="password" type="password" placeholder="Password">
+      <button id="loginBtn">Login</button>
+      <button id="switchToRegister" style="background:#28a745;">Register</button>
+    </div>
+    <div id="registerForm" style="display:none;">
+      <input id="regName" placeholder="Full Name">
+      <input id="regPhone" placeholder="Phone Number">
+      <input id="regAddress" placeholder="Address">
+      <input id="regStatus" placeholder="Status (e.g., Student)">
+      <select id="regRole">
+        <option value="">Select Role</option>
+        <option value="faculty">Faculty</option>
+        <option value="student">Student</option>
+      </select>
+      <select id="regStream" style="display:none">
+        <option value="">Select Stream</option>
+        <option value="bca-general">BCA General</option>
+        <option value="bca-ai-ml">BCA AI/ML</option>
+        <option value="bca-cyber-security">BCA Cyber Security</option>
+      </select>
+      <button id="registerBtn">Register</button>
+      <button id="switchToLogin" style="background:#6c757d;">Back to Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="dashboard" id="adminDash">
+  <div class="sidebar">
+    <h3>ADMIN PANEL</h3>
+    <select id="adminStream"></select>
+    <button onclick="adminPage('dashboard')">Dashboard</button>
+    <button onclick="adminPage('faculty')">Faculty</button>
+    <button onclick="adminPage('subject')">Subjects</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+  <div class="content" id="adminContent"></div>
+</div>
+
+<!-- FACULTY DASHBOARD -->
+<div class="dashboard" id="facultyDash">
+  <div class="sidebar">
+    <h3>FACULTY PANEL</h3>
+    <button onclick="facultyPage()">Upload Material</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+  <div class="content" id="facultyContent"></div>
+</div>
+
+<!-- STUDENT DASHBOARD -->
+<div class="dashboard" id="studentDash">
+  <div class="sidebar">
+    <h3>STUDENT PANEL</h3>
+    <button onclick="studentPage()">View Materials</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+  <div class="content" id="studentContent"></div>
+</div>
+
+<script>
+// Initialize localStorage data if not present
+if (!localStorage.getItem('users')) {
+    localStorage.setItem('users', JSON.stringify([]));
+}
+if (!localStorage.getItem('materials')) {
+    localStorage.setItem('materials', JSON.stringify([]));
+}
+if (!localStorage.getItem('subscriptions')) {
+    localStorage.setItem('subscriptions', JSON.stringify([]));
+}
+if (!localStorage.getItem('subjects')) {
+    localStorage.setItem('subjects', JSON.stringify({
+        'bca-general': ['Programming Fundamentals', 'Data Structures', 'Database Management', 'Web Development', 'Software Engineering'],
+        'bca-ai-ml': ['Programming Fundamentals', 'Data Structures', 'Machine Learning', 'AI Algorithms', 'Neural Networks'],
+        'bca-cyber-security': ['Programming Fundamentals', 'Data Structures', 'Network Security', 'Cryptography', 'Ethical Hacking']
+    }));
+}
+
+/* ===== LOGIN ===== */
+const role=document.getElementById("role");
+const stream=document.getElementById("stream");
+const username=document.getElementById("username");
+const password=document.getElementById("password");
+const loginBtn=document.getElementById("loginBtn");
+const switchToRegister=document.getElementById("switchToRegister");
+const switchToLogin=document.getElementById("switchToLogin");
+const registerBtn=document.getElementById("registerBtn");
+const regRole=document.getElementById("regRole");
+const regStream=document.getElementById("regStream");
+
+role.onchange=()=>stream.style.display=role.value==="admin"?"none":"block";
+regRole.onchange=()=>regStream.style.display="block";
+
+[role,stream,username,password].forEach((el,i,arr)=>el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();arr[i+1]?arr[i+1].focus():login();}});
+loginBtn.onclick=login;
+
+switchToRegister.onclick=()=>{
+  document.getElementById("loginForm").style.display="none";
+  document.getElementById("registerForm").style.display="block";
+  document.getElementById("formTitle").textContent="Register for Free Trial";
+};
+
+switchToLogin.onclick=()=>{
+  document.getElementById("registerForm").style.display="none";
+  document.getElementById("loginForm").style.display="block";
+  document.getElementById("formTitle").textContent="University Study Portal";
+};
+
+registerBtn.onclick=register;
+
+function register(){
+  const n=document.getElementById("regName").value;
+  const p=document.getElementById("regPhone").value;
+  const a=document.getElementById("regAddress").value;
+  const st=document.getElementById("regStatus").value;
+  const r=document.getElementById("regRole").value;
+  const s=document.getElementById("regStream").value;
+  if(!n||!p||!a||!st||!r){alert("Fill all fields");return;}
+  if(r==="student"&&!s){alert("Select Stream");return;}
+
+  const users = JSON.parse(localStorage.getItem('users'));
+  // Generate random username and password
+  const username = n.replace(/\s/g,'').toLowerCase() + Math.floor(Math.random()*1000);
+  const password = Math.random().toString(36).slice(-12) + Math.random().toString(36).slice(-12).toUpperCase() + '!@#'[Math.floor(Math.random()*3)];
+
+  if (users.find(user => user.username === username)) {
+    alert("Username already exists, try again");
+    return;
+  }
+
+  const newUser = {
+    id: Date.now().toString(),
+    name: n,
+    username: username,
+    password: password,
+    role: r,
+    stream: r === 'faculty' ? null : s.replace(' ','').toLowerCase(),
+    phone: p,
+    address: a,
+    status: st,
+    verified: true
+  };
+  users.push(newUser);
+
+  // Create free trial subscription
+  const subscriptions = JSON.parse(localStorage.getItem('subscriptions'));
+  const trialStart = new Date();
+  const trialEnd = new Date();
+  trialEnd.setDate(trialEnd.getDate() + 7);
+
+  const newSub = {
+    user_id: newUser.id,
+    subscription_start: trialStart.toISOString(),
+    subscription_end: trialEnd.toISOString(),
+    is_active: true,
+    bot_points: 10000,
+    last_usage_date: null
+  };
+  subscriptions.push(newSub);
+
+  localStorage.setItem('users', JSON.stringify(users));
+  localStorage.setItem('subscriptions', JSON.stringify(subscriptions));
+
+  alert(`Registration successful! Your username is: ${username}, Password: ${password}. You have a 7-day free trial with 10,000 bot points.`);
+  switchToLogin.onclick();
+}
+
+function login(){
+  const r=role.value,u=username.value,p=password.value,s=stream.value;
+  if(!r||!u||!p){alert("Fill all fields");return;}
+  if(r!=="admin"&&!s){alert("Select Stream");return;}
+
+  const users = JSON.parse(localStorage.getItem('users'));
+  const user = users.find(user => user.username === u && user.password === p && user.role === r);
+  if (!user) {
+    alert("Invalid credentials");
+    return;
+  }
+  if (r !== 'admin' && user.stream !== s.replace(' ', '').toLowerCase()) {
+    alert("Invalid credentials");
+    return;
+  }
+
+  localStorage.setItem('userId', user.id);
+  localStorage.setItem('userRole', user.role);
+  localStorage.setItem('userStream', user.stream);
+  localStorage.setItem('userName', user.name);
+
+  if(r==="admin"){
+    loginPage.style.display="none";
+    adminDash.style.display="block";
+    adminStream.innerHTML=`<option value="bca-general">BCA General</option><option value="bca-ai-ml">BCA AI/ML</option><option value="bca-cyber-security">BCA Cyber Security</option>`;
+    adminPage("dashboard");
+  }else if(r==="faculty"){
+    window.location.href="dashboard.html";
+  }else if(r==="student"){
+    loginPage.style.display="none";
+    studentDash.style.display="block";
+    studentPage();
+  }
+}
+
+/* ===== ADMIN ===== */
+function adminPage(p){
+  const s=adminStream.value.replace(' ','').toLowerCase(); // Convert to match API
+  if(p==="dashboard"){
+    adminContent.innerHTML=`<div class="card"><h2>${adminStream.value}</h2><p>Admin Dashboard</p></div>`;
+  }
+  if(p==="faculty"){
+    const users = JSON.parse(localStorage.getItem('users'));
+    const faculty = users.filter(user => user.role === 'faculty' && user.stream === s);
+    let html=`<div class="card"><h3>Faculty (${adminStream.value})</h3><input id="facName" placeholder="Name"><input id="facUser" placeholder="Username"><input id="facPass" placeholder="Password"><button onclick="addFaculty()">Add Faculty</button><table><tr><th>Name</th><th>Username</th><th>Delete</th></tr>`;
+    faculty.forEach((fa,i)=>html+=`<tr><td>${fa.name}</td><td>${fa.username}</td><td><button onclick="delFaculty('${fa.id}')">Delete</button></td></tr>`);
+    html+='</table></div>';
+    adminContent.innerHTML=html;
+  }
+  if(p==="subject"){
+    const subjects = JSON.parse(localStorage.getItem('subjects'));
+    const subs = subjects[s] || [];
+    let html=`<div class="card"><h3>Subjects (${adminStream.value})</h3><input id="subName" placeholder="Subject Name"><button onclick="addSubject()">Add Subject</button><table><tr><th>Name</th><th>Delete</th></tr>`;
+    subs.forEach((sub,i)=>html+=`<tr><td>${sub}</td><td><button onclick="delSubject(${i})">Delete</button></td></tr>`);
+    html+='</table></div>';
+    adminContent.innerHTML=html;
+  }
+}
+
+function addFaculty(){
+  const n=document.getElementById("facName").value;
+  const u=document.getElementById("facUser").value;
+  const p=document.getElementById("facPass").value;
+  const s=adminStream.value.replace(' ','').toLowerCase();
+  if(!n||!u||!p){alert("Fill all");return;}
+  const users = JSON.parse(localStorage.getItem('users'));
+  if (users.find(user => user.username === u)) {
+    alert("Username already exists");
+    return;
+  }
+  const newFaculty = {
+    id: Date.now().toString(),
+    name: n,
+    username: u,
+    password: p,
+    role: 'faculty',
+    stream: s,
+    verified: true
+  };
+  users.push(newFaculty);
+  localStorage.setItem('users', JSON.stringify(users));
+  alert("Faculty added successfully");
+  adminPage("faculty");
+}
+
+function delFaculty(id){
+  if(prompt("Enter Delete Password")!=="ISHANTRAJ"){alert("Wrong Password");return;}
+  const users = JSON.parse(localStorage.getItem('users'));
+  const index = users.findIndex(user => user.id === id);
+  if (index !== -1) {
+    users.splice(index, 1);
+    localStorage.setItem('users', JSON.stringify(users));
+    alert("Faculty deleted successfully");
+    adminPage("faculty");
+  } else {
+    alert("Faculty not found");
+  }
+}
+
+function addSubject(){
+  const subName = document.getElementById("subName").value;
+  if (!subName) {
+    alert("Enter subject name");
+    return;
+  }
+  const s = adminStream.value.replace(' ','').toLowerCase();
+  const subjects = JSON.parse(localStorage.getItem('subjects'));
+  if (!subjects[s]) subjects[s] = [];
+  if (subjects[s].includes(subName)) {
+    alert("Subject already exists");
+    return;
+  }
+  subjects[s].push(subName);
+  localStorage.setItem('subjects', JSON.stringify(subjects));
+  alert("Subject added successfully");
+  adminPage("subject");
+}
+
+function delSubject(idx){
+  const s = adminStream.value.replace(' ','').toLowerCase();
+  const subjects = JSON.parse(localStorage.getItem('subjects'));
+  if (subjects[s] && subjects[s][idx]) {
+    subjects[s].splice(idx, 1);
+    localStorage.setItem('subjects', JSON.stringify(subjects));
+    alert("Subject deleted successfully");
+    adminPage("subject");
+  } else {
+    alert("Subject not found");
+  }
+}
+
+/* ===== FACULTY PAGE ===== */
+function facultyPage(){
+  const s=localStorage.getItem("userStream");
+  const subjects = JSON.parse(localStorage.getItem('subjects'));
+  const subs = subjects[s] || [];
+  let html=`<div class="card"><h3>Upload Material (${s})</h3>
+  <select id="facSub">`;
+  subs.forEach(sub=>html+=`<option>${sub}</option>`);
+  html+=`</select>
+  <input id="chapter" placeholder="Chapter / Topic">
+  <input id="title" placeholder="Material Title">
+  <input type="file" id="fileUpload">
+  <input id="youtube" placeholder="YouTube Link">
+  <input id="refBook" placeholder="Reference Book Name">
+  <button onclick="uploadMaterial()">Upload</button></div>`;
+  facultyContent.innerHTML=html;
+}
+
+function uploadMaterial(){
+  const s=localStorage.getItem("userStream");
+  const subj=document.getElementById("facSub").value;
+  const chapter=document.getElementById("chapter").value;
+  const title=document.getElementById("title").value;
+  const file=document.getElementById("fileUpload").files[0];
+  const youtube=document.getElementById("youtube").value;
+  const refBook=document.getElementById("refBook").value;
+  const facultyId=localStorage.getItem("userId");
+  if(!subj||!chapter||(!file&&!youtube)){alert("Provide Chapter and File or Link");return;}
+
+  const materials = JSON.parse(localStorage.getItem('materials'));
+  const newMaterial = {
+    id: Date.now().toString(),
+    faculty_id: facultyId,
+    stream: s,
+    subject: subj,
+    chapter: chapter,
+    title: title,
+    file_path: null,
+    youtube_link: youtube,
+    reference_book: refBook,
+    uploaded_at: new Date().toISOString()
+  };
+
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      newMaterial.file_path = e.target.result; // base64
+      materials.push(newMaterial);
+      localStorage.setItem('materials', JSON.stringify(materials));
+      alert("Material uploaded successfully!");
+      // Clear form
+      document.getElementById("chapter").value="";
+      document.getElementById("title").value="";
+      document.getElementById("fileUpload").value="";
+      document.getElementById("youtube").value="";
+      document.getElementById("refBook").value="";
+    };
+    reader.readAsDataURL(file);
+  }else{
+    materials.push(newMaterial);
+    localStorage.setItem('materials', JSON.stringify(materials));
+    alert("Material uploaded successfully!");
+    // Clear form
+    document.getElementById("chapter").value="";
+    document.getElementById("title").value="";
+    document.getElementById("fileUpload").value="";
+    document.getElementById("youtube").value="";
+    document.getElementById("refBook").value="";
+  }
+}
+
+/* ===== STUDENT PAGE ===== */
+function studentPage(){
+  const s=localStorage.getItem("userStream");
+  const materials = JSON.parse(localStorage.getItem('materials'));
+  const mats = materials.filter(m => m.stream === s);
+  let html=`<div class="card"><h3>Study Materials (${s})</h3>`;
+  mats.forEach(m=>html+=`<p><strong>${m.subject}</strong> | ${m.chapter} | ${m.title} | ${m.file_path?`<a href="${m.file_path}" download>Download File</a>`:""} | <a href="${m.youtube_link}" target="_blank">${m.youtube_link?"YouTube":""}</a> | Ref: ${m.reference_book} | Date: ${new Date(m.uploaded_at).toLocaleDateString()}</p>`);
+  html+='</div>';
+  studentContent.innerHTML=html;
+}
+
+/* ===== LOGOUT ===== */
+function logout(){location.reload();}
+</script>
+
+</body>
+</html>
